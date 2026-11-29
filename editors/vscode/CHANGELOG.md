@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Fix outline errors ("selectionRange must be contained in fullRange") right after an edit.
+
 ## 0.3.0
 
 - Find All References, autocomplete (mnemonics, directives, macros, symbols with values), document outline and workspace symbol search, from `m68hc16-lsp`.
