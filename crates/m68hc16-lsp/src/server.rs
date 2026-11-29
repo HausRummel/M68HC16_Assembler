@@ -536,8 +536,15 @@ impl LanguageServer for Backend {
                     return None;
                 }
                 let line = d.line.saturating_sub(1);
-                let text = lines.get(line as usize).copied().unwrap_or("");
-                let start = Position::new(line, d.col.saturating_sub(1));
+                let text = lines.get(line as usize).copied()?;
+                let col = d.col.saturating_sub(1);
+                // The buffer may have changed since the last assemble (it lags
+                // edits by the debounce); skip entries that no longer line up
+                // rather than send ranges the editor rejects.
+                if !text.chars().skip(col as usize).collect::<String>().starts_with(s.name.as_str()) {
+                    return None;
+                }
+                let start = Position::new(line, col);
                 let sel = Range::new(start, Position::new(line, start.character + s.name.chars().count() as u32));
                 #[allow(deprecated)]
                 let sym = DocumentSymbol {
@@ -546,7 +553,7 @@ impl LanguageServer for Backend {
                     kind: if s.kind == AsmKind::Macro { SymbolKind::MODULE } else { lsp_kind(def_kind(text)) },
                     tags: None,
                     deprecated: None,
-                    range: Range::new(Position::new(line, 0), Position::new(line, text.chars().count() as u32)),
+                    range: Range::new(Position::new(line, 0), Position::new(line, (text.chars().count() as u32).max(sel.end.character))),
                     selection_range: sel,
                     children: None,
                 };
