@@ -51,7 +51,7 @@ mod tests {
 
     #[test]
     fn source_extensions() {
-        assert!(is_source(Path::new("JTE.ASM")));
+        assert!(is_source(Path::new("MAIN.ASM")));
         assert!(is_source(Path::new("x.inc")));
         assert!(!is_source(Path::new("x.lst")));
     }
