@@ -130,6 +130,14 @@ impl Backend {
     pub fn new(client: Client) -> Self {
         Backend(Arc::new(Inner { client, state: Mutex::new(State::default()) }))
     }
+
+    /// `m68hc16/roots`: the top-level files, best candidate first, so the editor
+    /// can offer them when it writes a build task.
+    pub async fn roots(&self) -> Result<Vec<PathBuf>> {
+        let st = self.0.state.lock().unwrap();
+        let graph = Graph::scan(&st.folders, &st.overlay());
+        Ok(st.candidates(&graph))
+    }
 }
 
 fn uri_path(uri: &Url) -> Option<PathBuf> {

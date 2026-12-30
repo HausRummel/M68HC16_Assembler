@@ -14,6 +14,8 @@ async fn main() {
         println!("m68hc16-lsp {}", env!("CARGO_PKG_VERSION"));
         return;
     }
-    let (service, socket) = tower_lsp::LspService::new(server::Backend::new);
+    let (service, socket) = tower_lsp::LspService::build(server::Backend::new)
+        .custom_method("m68hc16/roots", server::Backend::roots)
+        .finish();
     tower_lsp::Server::new(tokio::io::stdin(), tokio::io::stdout(), socket).serve(service).await;
 }

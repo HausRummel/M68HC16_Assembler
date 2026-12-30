@@ -59,9 +59,14 @@ until you pause typing (0.4 s) and then re-assembles in the background.
 
 ## Build task
 
-The extension does not run the assembler by itself. Add a task to the
-workspace's `.vscode/tasks.json` and point it at the **top-level** source, the file
-that `INCLUDE`s the others. Assembling an included fragment on its own would
+Run **M68HC16: Create Build Task** from the Command Palette (Ctrl+Shift+P). It
+adds a task to the workspace's `.vscode/tasks.json`, creates the `build` output
+folder, and leaves any tasks you already have alone. Then press Ctrl+Shift+B. If
+`m68hc16-asm` is neither on your `PATH` nor next to `m68hc16.serverPath`, it asks
+you where it is.
+
+To write the task by hand, point it at the **top-level** source, the file that
+`INCLUDE`s the others. Assembling an included fragment on its own would
 report every symbol it borrows as undefined.
 
 ```jsonc
@@ -83,8 +88,18 @@ report every symbol it borrows as undefined.
 
 The build task and the language server report the same errors, so after a build
 you may see each one twice (once per source) until the next edit; that is
-expected. `m68hc16-asm` must be on your `PATH` (or give its full path as `command`), and the
-output directory (`build` here) must already exist. Run the task from the workspace
+expected. `m68hc16-asm` must be on your `PATH`, or give its full path as `command`.
+On Windows, write that path with `/` or `\\`:
+
+```jsonc
+"command": "C:/tools/m68hc16-asm.exe"      // or "C:\\tools\\m68hc16-asm.exe"
+```
+
+A single `\` starts an escape sequence in JSON, so `"C:\tools\..."` reaches VS Code
+scrambled and fails with *Path to shell executable ... does not exist*.
+
+The assembler creates the output directory (`build` here) if it is missing;
+older builds need it to exist already. Run the task from the workspace
 root: the assembler prints paths relative to its working directory, which is how
 the problem matcher finds the files.
 

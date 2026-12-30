@@ -11,7 +11,7 @@ struct Cli {
     /// Source file to assemble (`.asm`).
     input: PathBuf,
 
-    /// Directory to place outputs in. Defaults to the input file's directory.
+    /// Directory to place outputs in, created if missing. Defaults to the input file's directory.
     #[arg(short = 'o', long = "output-dir")]
     output_dir: Option<PathBuf>,
 
@@ -70,6 +70,11 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+
+    if let Err(e) = std::fs::create_dir_all(&output_dir) {
+        eprintln!("error: cannot create output directory {}: {e}", output_dir.display());
+        return ExitCode::from(2);
+    }
 
     let req = AssembleRequest {
         input: cli.input,

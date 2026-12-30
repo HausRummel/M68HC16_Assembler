@@ -2,7 +2,7 @@
   "name": "m68hc16-asm",
   "displayName": "M68HC16 Assembly",
   "description": "Syntax highlighting, live errors, go to definition, references, hover, autocomplete and outline for Motorola M68HC16 (CPU16) assembly in the MASM dialect.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "hausrummel",
   "license": "Apache-2.0",
   "repository": {
@@ -88,6 +88,11 @@
         "command": "m68hc16.restartServer",
         "title": "Restart Language Server",
         "category": "M68HC16"
+      },
+      {
+        "command": "m68hc16.createBuildTask",
+        "title": "Create Build Task",
+        "category": "M68HC16"
       }
     ],
     "configuration": {
@@ -130,6 +135,7 @@
     "vscode:prepublish": "npm run compile"
   },
   "dependencies": {
+    "jsonc-parser": "^3.3.1",
     "vscode-languageclient": "^9.0.1"
   },
   "devDependencies": {

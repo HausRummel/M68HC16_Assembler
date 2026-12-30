@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- **M68HC16: Create Build Task** writes a ready-to-run `.vscode/tasks.json` for your top-level file and creates the `build` folder.
+- README: a full Windows path in `tasks.json` needs `/` or `\\`, because a single `\` is a JSON escape.
+
 ## 0.3.1
 
 - Fix outline errors ("selectionRange must be contained in fullRange") right after an edit.
