@@ -5,6 +5,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
+import { createBuildTask } from "./buildTask";
 import { Executable, LanguageClient, LanguageClientOptions } from "vscode-languageclient/node";
 
 let client: LanguageClient | undefined;
@@ -54,6 +55,7 @@ async function restart(ctx: vscode.ExtensionContext): Promise<void> {
 export async function activate(ctx: vscode.ExtensionContext): Promise<void> {
   ctx.subscriptions.push(
     vscode.commands.registerCommand("m68hc16.restartServer", () => restart(ctx)),
+    vscode.commands.registerCommand("m68hc16.createBuildTask", () => createBuildTask(client)),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration("m68hc16.serverPath") || e.affectsConfiguration("m68hc16.server.enable")) {
         void restart(ctx);

@@ -56,7 +56,7 @@ By default it writes `<stem>.OBJ`, `<stem>.S19`, and `<stem>.LST` next to the in
 file (or into `-o <output-dir>`). The raw `.bin` is opt-in.
 
 ```
-  -o, --output-dir <DIR>   Output directory (default: the input file's directory)
+  -o, --output-dir <DIR>   Output directory, created if missing (default: the input file's directory)
       --bin                Also write the raw binary image (<stem>.bin)
       --no-obj             Skip the .OBJ output
       --no-s19             Skip the .S19 output

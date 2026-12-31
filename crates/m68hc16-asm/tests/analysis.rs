@@ -95,7 +95,7 @@ fn references_cover_definitions_operands_and_macro_calls() {
     let at = |n: &str| -> Vec<(String, u32, u32)> {
         a.references[n]
             .iter()
-            .map(|l| (l.file.as_ref().unwrap().display().to_string(), l.line, l.col))
+            .map(|l| (l.file.as_ref().unwrap().display().to_string().replace('\\', "/"), l.line, l.col))
             .collect()
     };
     assert_eq!(
